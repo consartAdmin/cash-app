@@ -1,7 +1,7 @@
 name: consart_caixa
 description: Caixa CONSART (ERP Infinity) - entradas, saídas e transferências entre contas.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -12,6 +12,7 @@ dependencies:
   http: ^1.2.2
   http_parser: ^4.0.2
   shared_preferences: ^2.3.2
+  mobile_scanner: ^7.0.1
   image_picker: ^1.1.2
   url_launcher: ^6.3.1
 

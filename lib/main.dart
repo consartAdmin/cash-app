@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import 'access_gate.dart';
+import 'access_service.dart';
+
 import 'api_service.dart';
-import 'home_page.dart';
-import 'login_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ApiService.instance.load();
+  await AccessService.instance.load();
+  watchAccess();
+  // Confere a chave na Consart sem segurar a abertura.
+  unawaited(AccessService.instance.recheck());
   runApp(const CaixaApp());
 }
 
@@ -28,12 +35,12 @@ class CaixaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: accessNavigator,
       title: 'CONSART Caixa',
       debugShowCheckedModeBanner: false,
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
-      home:
-          ApiService.instance.isLoggedIn ? const HomePage() : const LoginPage(),
+      home: startPage(),
     );
   }
 }
